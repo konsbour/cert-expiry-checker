@@ -1,0 +1,7 @@
+target-version = "py310"
+line-length = 100
+
+[lint]
+select = ["E", "F", "W", "I", "UP", "B", "SIM"]
+# GitHub web uploads do not keep the executable bit; run the script with `python3 cert_expiry.py`
+ignore = ["EXE001"]

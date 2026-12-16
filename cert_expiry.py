@@ -87,18 +87,14 @@ def check(target: str, warn: int, crit: int, timeout: float) -> tuple[int, Resul
     days_left = days_until(not_after)
     status = classify(days_left, warn, crit)
     expires = datetime.fromtimestamp(ssl.cert_time_to_seconds(not_after), timezone.utc)
-    return status, Result(
-        host, port, days_left, expires.strftime("%Y-%m-%d"), STATUS_NAMES[status]
-    )
+    return status, Result(host, port, days_left, expires.strftime("%Y-%m-%d"), STATUS_NAMES[status])
 
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter
     )
-    parser.add_argument(
-        "targets", nargs="+", help="host or host:port (default port 443)"
-    )
+    parser.add_argument("targets", nargs="+", help="host or host:port (default port 443)")
     parser.add_argument(
         "--warn",
         type=int,
@@ -142,9 +138,8 @@ def main(argv: list[str] | None = None) -> int:
         print(f"{'TARGET':<35} {'STATUS':<9} {'DAYS':>5}  EXPIRES     DETAIL")
         for r in results:
             days = "-" if r.days_left is None else str(r.days_left)
-            print(
-                f"{r.host + ':' + str(r.port):<35} {r.status:<9} {days:>5}  {r.expires or '-':<10}  {r.detail}"
-            )
+            target = f"{r.host}:{r.port}"
+            print(f"{target:<35} {r.status:<9} {days:>5}  {r.expires or '-':<10}  {r.detail}")
     return worst
 
 

@@ -9,7 +9,7 @@ It started as a one-line Bash check that fed Zabbix (kept in [`legacy/cert_expir
 ## Usage
 
 ```bash
-./cert_expiry.py github.com example.org:443 internal-api.example:8443
+python3 cert_expiry.py github.com example.org:443 internal-api.example:8443
 ```
 
 Example output:
@@ -40,7 +40,7 @@ internal-api.example:8443           CRITICAL      -  -           certificate has
 With several targets the exit code is the worst one.
 
 ```bash
-./cert_expiry.py github.com --format json
+python3 cert_expiry.py github.com --format json
 {"host": "github.com", "port": 443, "days_left": 74, "expires": "2027-02-28", "status": "OK", "detail": ""}
 ```
 
